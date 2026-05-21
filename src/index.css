@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 4%;
+    --foreground: 120 100% 50%;
+
+    --card: 220 20% 7%;
+    --card-foreground: 120 100% 50%;
+
+    --popover: 220 20% 7%;
+    --popover-foreground: 120 100% 50%;
+
+    --primary: 120 100% 50%;
+    --primary-foreground: 220 20% 4%;
+
+    --secondary: 180 100% 45%;
+    --secondary-foreground: 220 20% 4%;
+
+    --muted: 220 15% 12%;
+    --muted-foreground: 120 30% 55%;
+
+    --accent: 180 100% 45%;
+    --accent-foreground: 220 20% 4%;
+
+    --destructive: 0 85% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 120 100% 50% / 0.15;
+    --input: 120 100% 50% / 0.15;
+    --ring: 120 100% 50%;
+
+    --radius: 0.25rem;
+
+    --terminal-green: 120 100% 50%;
+    --terminal-dim: 120 40% 35%;
+    --neon-cyan: 180 100% 50%;
+    --neon-pink: 330 100% 60%;
+    --noir: 220 20% 4%;
+    --noir-light: 220 15% 8%;
+    --noir-lighter: 220 12% 14%;
+    --scanline: 120 100% 50% / 0.03;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-mono;
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Scanline overlay effect */
+.scanlines::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    hsl(var(--scanline)) 2px,
+    hsl(var(--scanline)) 4px
+  );
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* Glitch text effect */
+@keyframes glitch {
+  0%, 100% { text-shadow: 2px 0 hsl(var(--neon-cyan)), -2px 0 hsl(var(--neon-pink)); }
+  25% { text-shadow: -2px -1px hsl(var(--neon-cyan)), 2px 1px hsl(var(--neon-pink)); }
+  50% { text-shadow: 1px 2px hsl(var(--neon-cyan)), -1px -2px hsl(var(--neon-pink)); }
+  75% { text-shadow: -1px 1px hsl(var(--neon-cyan)), 1px -1px hsl(var(--neon-pink)); }
+}
+
+.glitch-text {
+  animation: glitch 3s infinite;
+}
+
+/* Terminal cursor blink */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* Neon glow */
+.neon-glow {
+  text-shadow: 0 0 7px hsl(var(--terminal-green)),
+               0 0 10px hsl(var(--terminal-green)),
+               0 0 21px hsl(var(--terminal-green)),
+               0 0 42px hsl(120 100% 40%);
+}
+
+.neon-border {
+  box-shadow: 0 0 5px hsl(var(--terminal-green) / 0.5),
+              inset 0 0 5px hsl(var(--terminal-green) / 0.1);
+}
+
+/* Matrix rain keyframes */
+@keyframes matrix-fall {
+  0% { transform: translateY(-100%); opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+/* Pulse glow */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 5px hsl(var(--terminal-green) / 0.3); }
+  50% { box-shadow: 0 0 20px hsl(var(--terminal-green) / 0.6), 0 0 40px hsl(var(--terminal-green) / 0.2); }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Typing effect */
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--noir));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--terminal-green) / 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--terminal-green) / 0.6);
+}
